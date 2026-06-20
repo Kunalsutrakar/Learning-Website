@@ -131,25 +131,83 @@ export default function AdminReportsPage() {
 
       {/* ── KPI CARDS ── */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {KPI_CARDS.map(kpi => {
-          const Icon = kpi.icon;
-          return (
-            <div key={kpi.label} className="bg-surface border border-border rounded-[5px] p-5 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all duration-300">
-              <div className="flex items-center justify-between mb-4">
-                <div className={`h-9 w-9 rounded-[5px] ${kpi.bg} ${kpi.color} flex items-center justify-center`}>
-                  <Icon className="h-4 w-4" />
-                </div>
-                <span className={`flex items-center gap-0.5 text-xs font-bold px-2 py-1 rounded-[5px] ${kpi.positive ? 'bg-success/10 text-success' : 'bg-danger/10 text-danger'}`}>
-                  {kpi.positive ? <ArrowUpRight className="h-3 w-3" /> : <ArrowDownRight className="h-3 w-3" />}
-                  {kpi.trend}
-                </span>
-              </div>
-              <p className="text-2xl font-display font-bold text-text">{kpi.value}</p>
-              <p className="text-xs font-bold text-muted mt-0.5 mb-3">{kpi.label}</p>
-              <Sparkline data={kpi.spark} color={kpi.sparkColor} />
-            </div>
-          );
-        })}
+       {KPI_CARDS.map((kpi) => {
+  const Icon = kpi.icon;
+
+  return (
+    <div
+      key={kpi.label}
+      className="
+        group
+        relative
+        overflow-hidden
+        bg-surface
+        border
+        border-border
+        rounded-[5px]
+        p-5
+        shadow-sm
+        hover:-translate-y-0.5
+        hover:shadow-md
+        transition-all
+        duration-300
+      "
+    >
+      {/* Background Icon */}
+      <div
+        className="
+          absolute
+          right-0
+          bottom-0
+          opacity-0
+          group-hover:opacity-[0.06]
+          transition-all
+          duration-500
+          group-hover:scale-110
+          pointer-events-none
+        "
+      >
+        <Icon className="h-40 w-40" />
+      </div>
+
+      {/* Content */}
+      <div className="relative z-10">
+        <div className="flex items-center justify-between mb-4">
+          <div
+            className={`h-9 w-9 rounded-[5px] ${kpi.bg} ${kpi.color} flex items-center justify-center`}
+          >
+            <Icon className="h-4 w-4" />
+          </div>
+
+          <span
+            className={`flex items-center gap-0.5 text-xs font-bold px-2 py-1 rounded-[5px] ${
+              kpi.positive
+                ? 'bg-success/10 text-success'
+                : 'bg-danger/10 text-danger'
+            }`}
+          >
+            {kpi.positive ? (
+              <ArrowUpRight className="h-3 w-3" />
+            ) : (
+              <ArrowDownRight className="h-3 w-3" />
+            )}
+            {kpi.trend}
+          </span>
+        </div>
+
+        <p className="text-2xl font-display font-bold text-text">
+          {kpi.value}
+        </p>
+
+        <p className="text-xs font-bold text-muted mt-0.5 mb-3">
+          {kpi.label}
+        </p>
+
+        <Sparkline data={kpi.spark} color={kpi.sparkColor} />
+      </div>
+    </div>
+  );
+})}
       </div>
 
       {/* ── ENROLLMENT CHART + CATEGORY BREAKDOWN ── */}

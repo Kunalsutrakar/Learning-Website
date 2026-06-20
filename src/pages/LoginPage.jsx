@@ -174,7 +174,7 @@ export default function LoginPage() {
                 />
 
                 <span className="text-[24px] font-black tracking-tight text-text">
-                  Cloud Nexus
+                  Learn Sphere
                 </span>
 
               </div>

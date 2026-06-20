@@ -169,7 +169,41 @@ export default function UserManagementPage() {
         ].map(kpi => {
           const Icon = kpi.icon;
           return (
-            <div key={kpi.label} className="bg-surface border border-border rounded-[5px] p-5 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all duration-300">
+           <div
+  key={kpi.label}
+  className="
+    group
+    relative
+    overflow-hidden
+    bg-surface
+    border
+    border-border
+    rounded-[5px]
+    p-5
+    shadow-sm
+    hover:-translate-y-0.5
+    hover:shadow-md
+    transition-all
+    duration-300
+  "
+>
+  {/* Background Icon */}
+<div
+  className="
+    absolute
+    -right-6
+    -bottom-6
+    opacity-0
+    group-hover:opacity-10
+    transition-all
+    duration-500
+    group-hover:scale-125
+    group-hover:rotate-12
+    pointer-events-none
+  "
+>
+  <Icon className="h-32 w-32" />
+</div>
               <div className="flex items-center justify-between mb-3">
                 <div className={`h-9 w-9 rounded-[5px] ${kpi.bg} ${kpi.color} flex items-center justify-center`}>
                   <Icon className="h-4 w-4" />

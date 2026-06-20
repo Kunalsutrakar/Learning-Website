@@ -719,7 +719,7 @@ export default function RevenuePage() {
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-2xl font-black text-text">
-                Revenue Breakdown
+                Revenue Breakdow
               </h3>
 
               <p className="mt-1 text-sm text-muted font-medium">

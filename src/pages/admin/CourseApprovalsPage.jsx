@@ -153,24 +153,101 @@ export default function CourseApprovalsPage() {
       </div>
 
       {/* ── KPI STRIP ── */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        {[
-          { label: 'Pending Review', value: pending, icon: AlertTriangle, color: 'text-warning', bg: 'bg-warning/10', border: 'border-warning/20' },
-          { label: 'Approved', value: approved, icon: CheckCircle2, color: 'text-success', bg: 'bg-success/10', border: 'border-success/20' },
-          { label: 'Rejected', value: rejected, icon: XSquare, color: 'text-danger', bg: 'bg-danger/10', border: 'border-danger/20' },
-        ].map(kpi => {
-          const Icon = kpi.icon;
-          return (
-            <div key={kpi.label} className={`bg-surface border ${kpi.border} rounded-[5px] p-3 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all duration-300`}>
-              <div className={`h-10 w-10 rounded-[5px] ${kpi.bg} ${kpi.color} flex items-center justify-center mb-3`}>
-                <Icon className="h-5 w-5" />
-              </div>
-              <p className="text-3xl font-display font-bold text-text">{kpi.value}</p>
-              <p className="text-xs font-bold text-muted mt-0.5">{kpi.label}</p>
-            </div>
-          );
-        })}
+<div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+  {[
+    {
+      label: 'Pending Review',
+      value: pending,
+      icon: AlertTriangle,
+      color: 'text-warning',
+      bg: 'bg-warning/10',
+      border: 'border-warning/20',
+    },
+    {
+      label: 'Approved',
+      value: approved,
+      icon: CheckCircle2,
+      color: 'text-success',
+      bg: 'bg-success/10',
+      border: 'border-success/20',
+    },
+    {
+      label: 'Rejected',
+      value: rejected,
+      icon: XSquare,
+      color: 'text-danger',
+      bg: 'bg-danger/10',
+      border: 'border-danger/20',
+    },
+  ].map((kpi) => {
+    const Icon = kpi.icon;
+
+    return (
+      <div
+        key={kpi.label}
+        className={`
+          group
+          relative
+          overflow-hidden
+          bg-surface
+          border
+          ${kpi.border}
+          rounded-[5px]
+          p-4
+          shadow-sm
+          hover:-translate-y-0.5
+          hover:shadow-xl
+          transition-all
+          duration-300
+        `}
+      >
+        {/* Background Icon */}
+        <div
+          className="
+            absolute
+            right-0
+            bottom-0
+            opacity-0
+            group-hover:opacity-[0.08]
+            transition-all
+            duration-500
+            group-hover:scale-110
+            pointer-events-none
+          "
+        >
+          <Icon className="h-36 w-36" />
+        </div>
+
+        {/* Content */}
+        <div className="relative z-10">
+          <div
+            className={`
+              h-10
+              w-10
+              rounded-[5px]
+              ${kpi.bg}
+              ${kpi.color}
+              flex
+              items-center
+              justify-center
+              mb-3
+            `}
+          >
+            <Icon className="h-5 w-5" />
+          </div>
+
+          <p className="text-3xl font-display font-bold text-text">
+            {kpi.value}
+          </p>
+
+          <p className="text-xs font-bold text-muted mt-1">
+            {kpi.label}
+          </p>
+        </div>
       </div>
+    );
+  })}
+</div>
 
       {/* ── FILTER TABS ── */}
       <div className="flex items-center gap-1 bg-bg border border-border rounded-[5px] p-1 w-fit">

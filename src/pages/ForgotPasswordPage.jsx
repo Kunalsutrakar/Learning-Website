@@ -139,7 +139,7 @@ export default function ForgotPasswordPage() {
                       placeholder="you@example.com"
                       className="
                         w-full bg-transparent
-                        text-[15px] text-text
+                        text-[17px] text-text
                         outline-none
                         placeholder:text-subtle
                       "

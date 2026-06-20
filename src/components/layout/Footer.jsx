@@ -17,6 +17,8 @@ import useIsDarkTheme from "../../hooks/useIsDarkTheme";
 
 import cnlg from "../../assets/navbar/white.png";
 import cnlg1 from "../../assets/navbar/Blac.png";
+import Learn from "../../assets/navbar/Learn.png";
+import Learn1 from "../../assets/navbar/Learn1.png";
 
 const TECH_COLUMNS = [
   {
@@ -249,14 +251,14 @@ export default function Footer() {
               className="flex items-center gap-4"
             >
               <img
-                src={isDarkTheme ? cnlg : cnlg1}
+                src={isDarkTheme ? Learn : Learn1}
                 alt="Cloud Nexus Logo"
                 className="
                   h-[42px]
                   w-auto
                   object-contain
-                  sm:h-[52px]
-                  lg:h-[58px]
+                  sm:h-[80px]
+                  lg:h-[80px]
                 "
               />
             </Link>
@@ -272,7 +274,7 @@ export default function Footer() {
                 />
 
                 <span>
-                  Cloud Nexus, Katara Hills (Bhopal)
+                  LearnSphere ,Bundela Colony (Datia)
                 </span>
               </div>
 
@@ -300,7 +302,7 @@ export default function Footer() {
               </a>
 
               <a
-                href="mailto:hello@cloudnexus.io"
+                href="mailto:hello@LearnSphere.io"
                 className="
                   flex
                   items-center
@@ -318,7 +320,7 @@ export default function Footer() {
                 />
 
                 <span>
-                  hello@cloudnexus.io
+                  hello@LearnSphere.io
                 </span>
               </a>
             </div>

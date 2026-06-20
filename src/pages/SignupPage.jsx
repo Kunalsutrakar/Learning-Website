@@ -226,7 +226,7 @@ export default function SignupPage() {
                 />
 
                 <span className="text-[24px] font-black tracking-tight text-text">
-                  Cloud Nexus
+                  Learn Sphere
                 </span>
 
               </div>
@@ -291,7 +291,7 @@ export default function SignupPage() {
               <div className="relative z-10 text-center">
 
                 <h3 className="text-[28px] font-black text-text">
-                  Join Cloud Nexus
+                  Join Learn Sphere
                 </h3>
 
                 <p className="mt-2 text-[14px] leading-6 text-muted">

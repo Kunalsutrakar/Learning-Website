@@ -11,6 +11,8 @@ import ThemeToggle from "../ui/ThemeToggle";
 
 import cnlg from "../../assets/navbar/white.png";
 import cnlg1 from "../../assets/navbar/Blac.png";
+import Learn from "../../assets/navbar/Learn.png";
+import Learn1 from "../../assets/navbar/Learn1.png";
 
 import useSmartNavbar from "../../hooks/useSmartNavbar";
 import useIsDarkTheme from "../../hooks/useIsDarkTheme";
@@ -277,13 +279,13 @@ export default function Navbar({
   "
           >
             <img
-              src={isDarkTheme ? cnlg : cnlg1}
+              src={isDarkTheme ? Learn : Learn1}
               alt="Cloud Nexus Logo"
               className="
-      h-[42px]
+      h-[40px]
       w-auto
-      sm:h-[52px]
-      lg:h-[58px]
+      sm:h-[80px]
+      lg:h-[80px]
       object-contain
     "
             />
@@ -523,7 +525,7 @@ export default function Navbar({
         `}
                 style={{
                   clipPath:
-                    "polygon(0 0,100% 0,100% calc(100% - 28px),86% calc(100% - 28px),82% 100%,18% 100%,14% calc(100% - 28px),0 calc(100% - 28px))",
+                    "none",
                 }}
               >
                 {/* TOP LIGHT LINE */}
